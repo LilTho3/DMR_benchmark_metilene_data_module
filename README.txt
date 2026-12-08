@@ -9,3 +9,10 @@ done
 
 #DMR simulation 
 Rscript simulate_DMRs_WGBS.R -i bg/ -o simulatedDMRS/ -a 40 -b 3 -c 1
+
+# Dummy script
+	Rscript ./simulate_metilene.R \
+	--output_dir ./ \
+	--name metilene \
+	--output data.neurons=./neurons \
+	--output data.metilene=./out/module.metilene/metilene.tar.gz

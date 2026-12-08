@@ -1,11 +1,4 @@
-# install package if not already installed
-packages <- c("bedtools", "argparse")
-for (pkg in packages) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
-}
-
+library(argparse)
 parser <- ArgumentParser(description = "Benchmarking entrypoint")
 
 parser$add_argument(
@@ -46,21 +39,26 @@ output_dir <- sub(".tar.gz$", "", metilene_path)  # remove .tar.gz
 # simulate background data
 dir.create("./bg")
 for (i in 1:4) {
-  cat("Simulating sample", i, "\n")
-  system(paste(
+    if (file.exists(file.path('./bg', paste0("sample_", i, ".txt")))) {
+        print(paste("Sample", i, "already exists. Skipping simulation."))
+        next
+    }
+
+    print(paste("Simulating sample", i))
+    system(paste(
     "Rscript simulate_background.R",
     "--beta-shape1 40",
     "--beta-shape2 3",
     "--input chromatin_annotation_chr10.txt",
-    "--no_smoothing"
-    ">", file.path('./bg', paste0("bg_sample_", i, ".txt"))
-  ))
+    "--no-smoothing",
+    ">", file.path('./bg', paste0("sample_", i, ".txt"))
+    ))
 }
 
 # simulate DMRs
 simulated_dmrs_dir <- file.path(output_dir, "simulatedDMRS")
 dir.create(simulated_dmrs_dir, recursive = TRUE)
-# Rscript simulate_DMRs_WGBS.R -i bg/ -o simulatedDMRS/ -a 40 -b 3 -c 1
+print(simulated_dmrs_dir)
 system(paste(
   "Rscript simulate_DMRs_WGBS.R",
   "-i bg/",
