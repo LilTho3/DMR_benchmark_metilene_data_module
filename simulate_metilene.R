@@ -67,3 +67,6 @@ system(paste(
   "-b 3",
   "-c 1"
 ))
+
+# zip the output directory
+tar(tarfile = metilene_path, files = output_dir, compression = "gzip")
