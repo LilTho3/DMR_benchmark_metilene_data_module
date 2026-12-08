@@ -5,7 +5,6 @@ Metilene is R based.
 for i in {1..(REPLACE BY EVEN NB OF SAMPLES YOU WANT) }; do
 	echo "Simulating sample $i"
 	Rscript simulate_background.R --beta-shape1 40 --beta-shape2 3 --input chromatin_annotation_chr10.txt > bg/sample_$i.txt || break
-
 done
 
 #DMR simulation 
