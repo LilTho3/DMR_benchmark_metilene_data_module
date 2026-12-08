@@ -25,15 +25,15 @@ args <- parser$parse_args()
 input_dir <- args$input_dir
 name <- args$name
 
-# "Output in format: data.neurons=/home/benr/msc_cbb/sta/project/DMR_benchmark/out/datasets.neurons.62dea7dd/neurons"
-# Turn c("data.neurons=/a/b", "data.metilene=/c/d") into a named vector
+# "Output in format: data=/home/benr/msc_cbb/sta/project/DMR_benchmark/out/datasets.neurons.62dea7dd/neurons"
+# Turn c("data=/c/d") into a named vector
 kv <- strsplit(unlist(args$output), "=", fixed = TRUE)
 outputs <- setNames(
   vapply(kv, function(x) paste(x[-1], collapse = "="), character(1)),  # keeps any "=" in the path
   vapply(kv, `[`, character(1), 1)
 )
 
-metilene_path  <- outputs[["data.metilene"]]
+metilene_path  <- outputs[["data"]]
 output_dir <- sub(".tar.gz$", "", metilene_path)  # remove .tar.gz
 
 # simulate background data
