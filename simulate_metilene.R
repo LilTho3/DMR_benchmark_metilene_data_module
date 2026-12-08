@@ -56,7 +56,7 @@ for (i in 1:4) {
 }
 
 # simulate DMRs
-simulated_dmrs_dir <- file.path(output_dir, "simulatedDMRS")
+simulated_dmrs_dir <- file.path(output_dir, "simulatedDMRS/")
 dir.create(simulated_dmrs_dir, recursive = TRUE)
 print(simulated_dmrs_dir)
 system(paste(
