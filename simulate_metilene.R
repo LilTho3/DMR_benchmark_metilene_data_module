@@ -154,6 +154,10 @@ format_all <- function(data_paths, conditions, output_dir) {
     tar(tarfile, files = basename(output_dir), compression = "gzip", tar = "internal")
 }
 
+# save ground truth file
+ground_truth_file <- list.files(file.path(output_dir, "simulatedDMRS"), pattern = "\\.bed$", full.names = TRUE)
+file.copy(ground_truth_file, file.path(output_dir, "ground_truth.txt"))
+
 # parse header of .metilene file to get conditions (tsv header: i.e. chr	pos	BL01	BL02	FL01	FL02)
 metilene_file <- list.files(file.path(simulated_dmrs_dir), pattern = "\\.metilene$", full.names = TRUE)
 header <- readLines(metilene_file, n = 1)
