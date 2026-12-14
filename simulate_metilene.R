@@ -92,6 +92,7 @@ format_methylasso <- function(raw_data, conditions, output_file) {
         df[, m_percentage := m_proportion*100]
         df[, not_mc_count := total - mc_count]
         df[, cpg_end := pos + 1]
+        df[, chr := paste0("chr", chr)] # add "chr" prefix to chromosome column
 
         # select needed columns in order
         df <- df[, .(chr, pos, cpg_end, m_percentage, mc_count, not_mc_count)]
