@@ -39,7 +39,7 @@ output_dir <- sub("\\.tar\\.gz$", "", metilene_path)  # remove .tar.gz
 
 # simulate background data
 dir.create("./bg")
-for (i in 1:4) {
+for (i in 1:6) {
     if (file.exists(file.path('./bg', paste0("sample_", i, ".txt")))) {
         print(paste("Sample", i, "already exists. Skipping simulation."))
         next
@@ -51,7 +51,6 @@ for (i in 1:4) {
     "--beta-shape1 40",
     "--beta-shape2 3",
     "--input chromatin_annotation_chr10.txt",
-    "--no-smoothing",
     ">", file.path('./bg', paste0("sample_", i, ".txt"))
     ))
 }
@@ -64,9 +63,9 @@ system(paste(
   "Rscript simulate_DMRs_WGBS.R",
   "-i bg/",
   "-o", simulated_dmrs_dir,
-  "-a 40",
-  "-b 3",
-  "-c 1"
+  "-a 15",
+  "-b 5",
+  "-c 0.87"
 ))
 
 

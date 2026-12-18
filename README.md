@@ -51,6 +51,20 @@ The omnibenchmark entrypoint runs both scripts, then formats the data for every 
 
 Afterwards, the `metilene` directory is compressed into `metilene.tar.gz`.
 
+### Parameter values:
+In the background simulation we use the parameters: 
+```
+beta-shape1 = 40
+beta-shape2 = 3
+```
+
+For the DMR simulation we use the parameters:
+```
+alpha = 15
+beta = 5
+c = 0.87
+```
+
 ## Debugging script:
 ```
 Rscript ./simulate_metilene.R --output_dir ./ --name metilene --output data=./out/module.metilene/metilene.tar.gz
