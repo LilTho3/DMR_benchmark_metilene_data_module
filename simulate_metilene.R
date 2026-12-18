@@ -51,6 +51,7 @@ for (i in 1:6) {
     "--beta-shape1 40",
     "--beta-shape2 3",
     "--input chromatin_annotation_chr10.txt",
+    "--no-smoothing",
     ">", file.path('./bg', paste0("sample_", i, ".txt"))
     ))
 }
